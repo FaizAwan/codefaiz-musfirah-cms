@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OliveCare Clinic — Secure Portal Login</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-wrapper">
+    <!-- Left Panel: Olive Green Branding & Demo Accounts -->
+    <section class="auth-brand-panel">
+      <div>
+        <div class="brand-logo">
+          <div class="brand-icon">+</div>
+          <div>
+            <h1 class="brand-title">OliveCare Clinic</h1>
+            <p class="brand-subtitle">Clinic Management System</p>
+          </div>
+        </div>
+        <p style="margin-top: 20px; color: rgba(255,255,255,0.9); font-size: 0.94rem;">
+          A clean, role-isolated workspace for <strong>Receptionists</strong>, <strong>Doctors</strong>, and <strong>Patients</strong>.
+          Each role has its own secure login and sees only its own screen.
+        </p>
+      </div>
+
+      <div class="demo-accounts-box">
+        <h3>Demo Accounts (Quick Fill)</h3>
+
+        <div class="demo-account-item">
+          <div>
+            <strong>Receptionist</strong><br />
+            <span>reception@olivecare.clinic</span>
+          </div>
+          <button
+            type="button"
+            class="demo-fill-btn"
+            data-role="receptionist"
+            data-email="reception@olivecare.clinic"
+            data-pass="Reception@123"
+          >
+            Fill Login
+          </button>
+        </div>
+
+        <div class="demo-account-item">
+          <div>
+            <strong>Doctor (Dr. Amina)</strong><br />
+            <span>dr.amina@olivecare.clinic</span>
+          </div>
+          <button
+            type="button"
+            class="demo-fill-btn"
+            data-role="doctor"
+            data-email="dr.amina@olivecare.clinic"
+            data-pass="Doctor@123"
+          >
+            Fill Login
+          </button>
+        </div>
+
+        <div class="demo-account-item">
+          <div>
+            <strong>Patient (Ali Raza)</strong><br />
+            <span>patient.ali@olivecare.clinic</span>
+          </div>
+          <button
+            type="button"
+            class="demo-fill-btn"
+            data-role="patient"
+            data-email="patient.ali@olivecare.clinic"
+            data-pass="Patient@123"
+          >
+            Fill Login
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:0.8rem; color:rgba(255,255,255,0.78);">
+        <span>Salted SHA-256 Password Protection</span>
+        <button
+          type="button"
+          id="resetDemoBtn"
+          style="background:transparent; border:1px solid rgba(255,255,255,0.4); color:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:0.78rem;"
+        >
+          Reset Sample Data
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Panel: Login & Patient Registration -->
+    <section class="auth-form-panel">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
+        <button type="button" class="auth-tab" id="tabRegister">New Patient Registration</button>
+      </div>
+
+      <div id="authFeedback" class="alert hidden"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" autocomplete="on">
+        <div class="form-group">
+          <label class="form-label">Select Your Role</label>
+          <div class="role-selector-grid">
+            <label class="role-card-radio">
+              <input type="radio" name="loginRole" value="receptionist" checked />
+              <span class="role-card-label">
+                <span>Desk</span>
+                <small>Receptionist</small>
+              </span>
+            </label>
+            <label class="role-card-radio">
+              <input type="radio" name="loginRole" value="doctor" />
+              <span class="role-card-label">
+                <span>Clinic</span>
+                <small>Doctor</small>
+              </span>
+            </label>
+            <label class="role-card-radio">
+              <input type="radio" name="loginRole" value="patient" />
+              <span class="role-card-label">
+                <span>Portal</span>
+                <small>Patient</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            class="form-control"
+            placeholder="name@olivecare.clinic"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="password-field-wrap">
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control"
+              placeholder="Enter your password"
+              required
+            />
+            <button type="button" class="password-toggle-btn" data-toggle-target="loginPassword">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Sign In to My Screen
+        </button>
+      </form>
+
+      <!-- Patient Self-Registration Form -->
+      <form id="registerForm" class="hidden">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name</label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g. Sara Khan" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPhone">Phone</label>
+            <input type="text" id="regPhone" class="form-control" placeholder="555-0199" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regAge">Age</label>
+            <input type="number" id="regAge" class="form-control" min="0" max="120" value="28" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regGender">Gender</label>
+            <select id="regGender" class="form-control">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regBlood">Blood Group</label>
+            <select id="regBlood" class="form-control">
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regAllergies">Allergies</label>
+            <input type="text" id="regAllergies" class="form-control" placeholder="None" value="None" />
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="regPassword">Create Safe Password (min 8 characters)</label>
+            <div class="password-field-wrap">
+              <input
+                type="password"
+                id="regPassword"
+                class="form-control"
+                minlength="8"
+                placeholder="At least 8 characters"
+                required
+              />
+              <button type="button" class="password-toggle-btn" data-toggle-target="regPassword">
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Create Patient Account
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/crypto-utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function () {
+      await window.ClinicStore.initStore();
+
+      // If already signed in, send the user straight to their own role screen
+      var existingSession = window.ClinicAuth.getSession();
+      if (existingSession && existingSession.role) {
+        window.ClinicAuth.redirectForRole(existingSession.role);
+        return;
+      }
+
+      var feedback = document.getElementById("authFeedback");
+      var loginForm = document.getElementById("loginForm");
+      var registerForm = document.getElementById("registerForm");
+      var tabLogin = document.getElementById("tabLogin");
+      var tabRegister = document.getElementById("tabRegister");
+
+      function showMessage(text, isError) {
+        feedback.textContent = text;
+        feedback.className = "alert " + (isError ? "alert-error" : "alert-success");
+      }
+
+      function clearMessage() {
+        feedback.className = "alert hidden";
+        feedback.textContent = "";
+      }
+
+      tabLogin.addEventListener("click", function () {
+        clearMessage();
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+      });
+
+      tabRegister.addEventListener("click", function () {
+        clearMessage();
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        registerForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      });
+
+      // Show/Hide password toggles
+      document.querySelectorAll(".password-toggle-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-toggle-target"));
+          if (!target) return;
+          var isPassword = target.type === "password";
+          target.type = isPassword ? "text" : "password";
+          btn.textContent = isPassword ? "Hide" : "Show";
+        });
+      });
+
+      // Quick-fill demo credentials
+      document.querySelectorAll(".demo-fill-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabLogin.click();
+          var role = btn.getAttribute("data-role");
+          var radio = document.querySelector('input[name="loginRole"][value="' + role + '"]');
+          if (radio) radio.checked = true;
+          document.getElementById("loginEmail").value = btn.getAttribute("data-email");
+          document.getElementById("loginPassword").value = btn.getAttribute("data-pass");
+          clearMessage();
+        });
+      });
+
+      // Reset demo data
+      document.getElementById("resetDemoBtn").addEventListener("click", async function () {
+        await window.ClinicStore.resetDemoData();
+        showMessage("Sample clinic data and demo accounts have been restored.", false);
+      });
+
+      // Handle Login
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        clearMessage();
+        var selectedRole = document.querySelector('input[name="loginRole"]:checked').value;
+        var email = document.getElementById("loginEmail").value;
+        var password = document.getElementById("loginPassword").value;
+
+        try {
+          var session = await window.ClinicAuth.login(email, password, selectedRole);
+          window.ClinicAuth.redirectForRole(session.role);
+        } catch (err) {
+          showMessage(err.message, true);
+        }
+      });
+
+      // Handle Patient Registration
+      registerForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        clearMessage();
+        try {
+          var session = await window.ClinicAuth.registerPatient({
+            name: document.getElementById("regName").value,
+            phone: document.getElementById("regPhone").value,
+            age: document.getElementById("regAge").value,
+            gender: document.getElementById("regGender").value,
+            bloodGroup: document.getElementById("regBlood").value,
+            allergies: document.getElementById("regAllergies").value,
+            email: document.getElementById("regEmail").value,
+            password: document.getElementById("regPassword").value
+          });
+          window.ClinicAuth.redirectForRole(session.role);
+        } catch (err) {
+          showMessage(err.message, true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

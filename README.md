@@ -1,2 +1,5 @@
-# codefaiz-musfirah-cms
-CMS by Musfirah Khan
+# CMS
+
+Built by **Musfirah Khan** with CodeFaiz Studio.
+
+Live website: https://smartestdeveloper.tech/musfirah/cms/

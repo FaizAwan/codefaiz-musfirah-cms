@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Portal — OliveCare Clinic</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Doctor Sidebar -->
+    <aside id="appSidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div>
+          <div class="brand-logo">
+            <div class="brand-icon">+</div>
+            <div>
+              <h2 class="brand-title" style="font-size:1.1rem;">OliveCare</h2>
+              <p class="brand-subtitle">Clinic Management</p>
+            </div>
+          </div>
+          <span class="sidebar-role-badge">Doctor Workspace</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <button type="button" class="nav-link active" data-section="dashboard" data-title="Doctor Dashboard">
+          Dashboard &amp; Totals
+        </button>
+        <button type="button" class="nav-link" data-section="report" data-title="Printable Clinical Report">
+          Printable Report
+        </button>
+
+        <div class="nav-section-label">Clinical Care</div>
+        <button type="button" class="nav-link" data-section="appointments" data-title="My Appointments &amp; Tokens">
+          My Appointments &amp; Tokens
+        </button>
+        <button type="button" class="nav-link" data-section="visits" data-title="Patient History &amp; Visits">
+          Patient History &amp; Visits
+        </button>
+        <button type="button" class="nav-link" data-section="prescriptions" data-title="Prescriptions">
+          Prescriptions (Add/Edit/Search)
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        Signed in as Doctor.<br />
+        Role-isolated screen.
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+          <h1 id="pageHeading" class="page-heading">Doctor Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span id="topbarUserName">Doctor</span>
+            <span class="user-pill-role badge badge-olive">Doctor</span>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Sign Out</button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="content-container">
+        <div class="empty-state">Loading doctor workspace...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Modal -->
+  <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Modal</h3>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="js/crypto-utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/doctor.js"></script>
+</body>
+</html>
